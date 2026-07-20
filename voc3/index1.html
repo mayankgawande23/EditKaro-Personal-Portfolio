@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editkaro.in | Creative Video Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f8fafc;
+      --muted: #aab4c5;
+      --dark: #080a0f;
+      --panel: rgba(18, 23, 34, 0.82);
+      --panel-strong: rgba(24, 31, 45, 0.96);
+      --line: rgba(255, 255, 255, 0.12);
+      --hot: #ff3d71;
+      --sun: #ffd166;
+      --aqua: #2dd4bf;
+      --blue: #60a5fa;
+      --lime: #a3e635;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(115deg, rgba(255, 61, 113, 0.14), transparent 28%),
+        linear-gradient(245deg, rgba(45, 212, 191, 0.16), transparent 24%),
+        #080a0f;
+      min-height: 100vh;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(8, 10, 15, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #080a0f;
+      background: linear-gradient(135deg, var(--sun), var(--hot));
+      box-shadow: 0 14px 36px rgba(255, 61, 113, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 54px 0 78px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 10, 15, 0.95), rgba(8, 10, 15, 0.68), rgba(8, 10, 15, 0.38)),
+        url("https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1800&q=80") center/cover;
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.68fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--sun);
+      background: rgba(255, 209, 102, 0.1);
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      margin: 18px 0 18px;
+      max-width: 760px;
+      font-size: clamp(3.5rem, 8vw, 7.8rem);
+      line-height: 0.86;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 650px;
+      color: #d4d9e4;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.72;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-weight: 800;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #080a0f;
+      background: linear-gradient(135deg, var(--sun), var(--hot));
+    }
+
+    .btn-ghost {
+      color: var(--ink);
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .reel-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(8, 10, 15, 0.58);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .reel-screen {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #111827;
+    }
+
+    .reel-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      inset: auto 18px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .timeline span {
+      display: block;
+      width: 64%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--hot), var(--sun));
+      animation: loadbar 3s linear infinite;
+    }
+
+    .reel-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px 18px;
+      background: var(--panel-strong);
+    }
+
+    .reel-title strong,
+    .metric strong {
+      display: block;
+    }
+
+    .reel-title span,
+    .metric span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      transform: translateY(-38px);
+      margin-bottom: -8px;
+    }
+
+    .metric {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .metric strong {
+      font-size: clamp(1.35rem, 2vw, 1.9rem);
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 10px 0 0;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 470px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 0 18px;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
+      font-weight: 800;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: #080a0f;
+      background: var(--aqua);
+      transform: translateY(-1px);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.26);
+      transform: translateY(0);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(45, 212, 191, 0.5);
+    }
+
+    .work-card.hidden {
+      display: none;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.08) contrast(1.04);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .work-card:hover video {
+      transform: scale(1.06);
+      opacity: 0.72;
+    }
+
+    .play {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      color: #080a0f;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 0;
+      font-weight: 900;
+    }
+
+    .play::before {
+      content: "";
+      width: 0;
+      height: 0;
+      margin-left: 3px;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-left: 12px solid #080a0f;
+    }
+
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: #080a0f;
+      background: var(--sun);
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .duration {
+      position: absolute;
+      right: 14px;
+      bottom: 16px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(8, 10, 15, 0.78);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card-body h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.25;
+    }
+
+    .card-body p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+      font-size: 0.94rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      color: #d8dee9;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .process {
+      background: rgba(255, 255, 255, 0.035);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .step span {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      color: #080a0f;
+      background: var(--lime);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.62;
+      font-size: 0.94rem;
+    }
+
+    .cta {
+      padding-bottom: 42px;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 30px;
+      border: 1px solid rgba(255, 209, 102, 0.26);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 209, 102, 0.16), transparent 42%),
+        var(--panel-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      line-height: 1;
+    }
+
+    .cta-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(14px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(960px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b1020;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 16px;
+      background: var(--panel-strong);
+    }
+
+    .modal-title {
+      min-width: 0;
+    }
+
+    .modal-title strong {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-title span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .close {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .modal-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+
+    @keyframes loadbar {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(160%);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .reel-panel {
+        max-width: 520px;
+      }
+
+      .metrics,
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .nav {
+        min-height: 66px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 42px 0 64px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.1rem, 17vw, 5.4rem);
+      }
+
+      .hero-actions,
+      .section-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .metrics,
+      .portfolio-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        transform: translateY(-24px);
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .cta-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Primary navigation">
+      <a class="brand" href="#">
+        <span class="brand-mark">EK</span>
+        <span>Editkaro.in</span>
+      </a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow">Social media marketing and video editing</span>
+          <h1>Scroll-stopping edits for brands, creators, and campaigns.</h1>
+          <p>Editkaro.in turns raw footage into fast, sharp, platform-ready content across reels, ads, gaming edits, documentaries, football cuts, anime edits, and cinematic color grades.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">Explore Portfolio</a>
+            <a class="btn btn-ghost" href="#contact">Start a Project</a>
+          </div>
+        </div>
+
+        <aside class="reel-panel" aria-label="Featured reel preview">
+          <div class="reel-screen">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+            </video>
+            <div class="reel-overlay">
+              <div class="timeline"><span></span></div>
+            </div>
+          </div>
+          <div class="reel-title">
+            <div>
+              <strong>Featured Cut: Viral Launch Reel</strong>
+              <span>Hook edit, captions, pacing, sound design</span>
+            </div>
+            <strong>0:19</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="shell metrics" aria-label="Portfolio highlights">
+      <div class="metric">
+        <strong>800+</strong>
+        <span>videos edited</span>
+      </div>
+      <div class="metric">
+        <strong>9</strong>
+        <span>creative categories</span>
+      </div>
+      <div class="metric">
+        <strong>48h</strong>
+        <span>rapid edit sprints</span>
+      </div>
+      <div class="metric">
+        <strong>4K</strong>
+        <span>delivery ready</span>
+      </div>
+    </div>
+
+    <section id="work" class="work">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Selected work</span>
+            <h2>Built for every format your audience watches.</h2>
+          </div>
+          <p>Filter the portfolio by content type. Hover a project for motion preview, then open it for a larger playback experience.</p>
+        </div>
+
+        <div class="filters" aria-label="Portfolio category filters">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="short">Short-form</button>
+          <button class="filter-btn" type="button" data-filter="long">Long-form</button>
+          <button class="filter-btn" type="button" data-filter="gaming">Gaming</button>
+          <button class="filter-btn" type="button" data-filter="football">Football</button>
+          <button class="filter-btn" type="button" data-filter="ecommerce">eCommerce Ads</button>
+          <button class="filter-btn" type="button" data-filter="documentary">Documentary</button>
+          <button class="filter-btn" type="button" data-filter="grading">Color Grading</button>
+          <button class="filter-btn" type="button" data-filter="anime">Anime</button>
+          <button class="filter-btn" type="button" data-filter="ads">Ads</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="work-card" data-category="short" data-title="Snackable Reel Pack" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=80">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Short-form</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">0:18</span>
+            </div>
+            <div class="card-body">
+              <h3>Snackable Reel Pack</h3>
+              <p>Fast hooks, bold captions, beat cuts, and retention-driven pacing for Instagram and YouTube Shorts.</p>
+              <div class="card-meta"><span>9:16 vertical</span><span>Reels</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="long" data-title="Creator Story Edit" data-video="https://www.w3schools.com/html/mov_bbb.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Long-form</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">8:42</span>
+            </div>
+            <div class="card-body">
+              <h3>Creator Story Edit</h3>
+              <p>Structured long-form storytelling with clean chapters, jump cuts, motion callouts, and intro polish.</p>
+              <div class="card-meta"><span>16:9 widescreen</span><span>YouTube</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="gaming" data-title="Rank Push Montage" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Gaming</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">1:05</span>
+            </div>
+            <div class="card-body">
+              <h3>Rank Push Montage</h3>
+              <p>Impact frames, speed ramps, synced hits, and energetic overlays for gaming creators and esports pages.</p>
+              <div class="card-meta"><span>Highlights</span><span>Montage</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="football" data-title="Derby Day Football Edit" data-video="https://www.w3schools.com/html/movie.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80">
+                <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Football</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">0:34</span>
+            </div>
+            <div class="card-body">
+              <h3>Derby Day Football Edit</h3>
+              <p>Player-focused transitions, crowd rhythm, match tension, and punchy typography for fan pages.</p>
+              <div class="card-meta"><span>Sports</span><span>Hype cut</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="ecommerce" data-title="Product Drop Ad" data-video="https://www.w3schools.com/html/mov_bbb.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              </video>
+              <span class="tag">eCommerce</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">0:27</span>
+            </div>
+            <div class="card-body">
+              <h3>Product Drop Ad</h3>
+              <p>Benefit-led product sequencing, offer screens, clean packshots, and conversion-focused endings.</p>
+              <div class="card-meta"><span>Performance</span><span>Meta ads</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="documentary" data-title="Founder Documentary" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Documentary</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">4:16</span>
+            </div>
+            <div class="card-body">
+              <h3>Founder Documentary</h3>
+              <p>Interview cleanup, B-roll rhythm, lower thirds, sound polish, and emotional story progression.</p>
+              <div class="card-meta"><span>Brand story</span><span>Mini-doc</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="grading" data-title="Cinematic Color Grade" data-video="https://www.w3schools.com/html/movie.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80">
+                <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Color Grade</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">0:45</span>
+            </div>
+            <div class="card-body">
+              <h3>Cinematic Color Grade</h3>
+              <p>Balanced skin tones, richer contrast, stylized mood, and export-safe color for premium campaigns.</p>
+              <div class="card-meta"><span>Before/after</span><span>4K</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="anime" data-title="Anime Velocity Edit" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=900&q=80">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Anime</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">0:22</span>
+            </div>
+            <div class="card-body">
+              <h3>Anime Velocity Edit</h3>
+              <p>Velocity ramps, flashes, typography bursts, and music-synced transitions for anime fan communities.</p>
+              <div class="card-meta"><span>AMV style</span><span>Vertical</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="ads" data-title="Launch Campaign Ad" data-video="https://www.w3schools.com/html/mov_bbb.mp4">
+            <div class="thumb">
+              <video muted loop playsinline poster="https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=900&q=80">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              </video>
+              <span class="tag">Ads</span>
+              <span class="play" aria-hidden="true"></span>
+              <span class="duration">0:30</span>
+            </div>
+            <div class="card-body">
+              <h3>Launch Campaign Ad</h3>
+              <p>Thumb-stopping openers, concise messaging, social proof frames, and platform-specific exports.</p>
+              <div class="card-meta"><span>Campaign</span><span>Paid social</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Workflow</span>
+            <h2>From raw clips to campaign-ready content.</h2>
+          </div>
+          <p>A clear editing pipeline keeps creative decisions fast while protecting the final quality across every format.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="step">
+            <span>1</span>
+            <h3>Brief and references</h3>
+            <p>Define audience, platform, edit style, competitors, offers, and the core message before cutting.</p>
+          </article>
+          <article class="step">
+            <span>2</span>
+            <h3>Hook-first edit</h3>
+            <p>Build the opening seconds, pacing, captions, and visual rhythm around retention.</p>
+          </article>
+          <article class="step">
+            <span>3</span>
+            <h3>Polish pass</h3>
+            <p>Add grade, transitions, sound design, motion graphics, thumbnails, and platform-safe exports.</p>
+          </article>
+          <article class="step">
+            <span>4</span>
+            <h3>Review and deliver</h3>
+            <p>Package final files by ratio and channel, with revision-ready naming for fast approvals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta">
+      <div class="shell cta-box">
+        <div>
+          <h2>Need a portfolio that sells the edit before the first call?</h2>
+          <p>This page is designed as a live client-facing showcase for Editkaro.in, with categories, previews, hover motion, and a responsive layout ready for desktop and mobile.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello@editkaro.in">Contact Editkaro.in</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="videoModal" aria-hidden="true" role="dialog" aria-label="Video preview">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-title">
+          <strong id="modalTitle">Project preview</strong>
+          <span>Portfolio playback</span>
+        </div>
+        <button class="close" type="button" aria-label="Close preview">x</button>
+      </div>
+      <video id="modalVideo" class="modal-video" controls playsinline></video>
+    </div>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".work-card");
+    const modal = document.getElementById("videoModal");
+    const modalVideo = document.getElementById("modalVideo");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeModal = document.querySelector(".close");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        cards.forEach((card) => {
+          const shouldShow = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !shouldShow);
+        });
+      });
+    });
+
+    cards.forEach((card) => {
+      const preview = card.querySelector("video");
+
+      card.addEventListener("mouseenter", () => {
+        preview.play().catch(() => {});
+      });
+
+      card.addEventListener("mouseleave", () => {
+        preview.pause();
+        preview.currentTime = 0;
+      });
+
+      card.addEventListener("click", () => {
+        modalTitle.textContent = card.dataset.title;
+        modalVideo.src = card.dataset.video;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        modalVideo.play().catch(() => {});
+      });
+    });
+
+    function hideModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      modalVideo.pause();
+      modalVideo.removeAttribute("src");
+      modalVideo.load();
+    }
+
+    closeModal.addEventListener("click", hideModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        hideModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        hideModal();
+      }
+    });
+  </script>
+</body>
+</html>
